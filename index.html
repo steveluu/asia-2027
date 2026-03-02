@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luu Family Sabbatical 2027 — Asia Trip</title>
+  <title>Luu Family Sabbatical — Asia Trip Planner</title>
   <style>
     :root {
       --cream: #fdf8f2;
@@ -18,1150 +18,825 @@
       --blue: #1a5f8c;
       --blue-bg: #e8f2f9;
       --border: #e0d4c4;
+      --spring: #6b3fa0;
+      --spring-bg: #f4eeff;
+      --spring-light: #c9a8f0;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Georgia', serif; background: var(--cream); color: var(--dark); line-height: 1.7; }
 
-    body {
-      font-family: 'Georgia', serif;
-      background: var(--cream);
-      color: var(--dark);
-      line-height: 1.7;
+    /* SCENARIO SWITCHER */
+    .scenario-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--dark);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
+    .scenario-bar span {
+      color: rgba(255,255,255,0.6);
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .scenario-btn {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 8px 20px;
+      border-radius: 40px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .scenario-btn.fall {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .scenario-btn.spring {
+      background: transparent;
+      color: var(--spring-light);
+      border-color: var(--spring-light);
+    }
+    .scenario-btn.both {
+      background: transparent;
+      color: rgba(255,255,255,0.5);
+      border-color: rgba(255,255,255,0.3);
+    }
+    .scenario-btn.active.fall { background: var(--accent); color: white; }
+    .scenario-btn.active.spring { background: var(--spring); color: white; border-color: var(--spring); }
+    .scenario-btn.active.both { background: white; color: var(--dark); border-color: white; }
 
     /* HERO */
     .hero {
-      background: linear-gradient(135deg, #1e1a16 0%, #3d2b1a 50%, #c8601a 100%);
-      color: white;
-      padding: 80px 24px 60px;
+      padding: 64px 24px 48px;
       text-align: center;
     }
+    .hero.fall-theme { background: linear-gradient(135deg, #1e1a16 0%, #3d2b1a 50%, #c8601a 100%); color: white; }
+    .hero.spring-theme { background: linear-gradient(135deg, #1a1025 0%, #2d1a4a 50%, #6b3fa0 100%); color: white; }
+    .hero.both-theme { background: linear-gradient(135deg, #1e1a16 0%, #2d1a4a 50%, #7a4a8a 100%); color: white; }
     .hero .eyebrow {
       font-family: 'Helvetica Neue', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      opacity: 0.7;
-      margin-bottom: 16px;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      opacity: 0.6; margin-bottom: 14px;
     }
-    .hero h1 {
-      font-size: clamp(32px, 6vw, 64px);
-      font-weight: normal;
-      line-height: 1.15;
-      margin-bottom: 20px;
-    }
-    .hero h1 span { color: var(--accent-light); }
-    .hero .subtitle {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 16px;
-      opacity: 0.8;
-      max-width: 500px;
-      margin: 0 auto 40px;
-    }
-    .hero-stats {
+    .hero h1 { font-size: clamp(28px, 5vw, 56px); font-weight: normal; line-height: 1.15; margin-bottom: 16px; }
+    .hero h1 .fall-color { color: var(--accent-light); }
+    .hero h1 .spring-color { color: var(--spring-light); }
+    .hero .subtitle { font-family: 'Helvetica Neue', sans-serif; font-size: 15px; opacity: 0.8; max-width: 500px; margin: 0 auto 36px; }
+
+    /* STAT BARS */
+    .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 0; max-width: 720px; margin: 0 auto; }
+    .stat { flex: 1; min-width: 120px; padding: 20px 16px; border-right: 1px solid rgba(255,255,255,0.15); text-align: center; }
+    .stat:last-child { border-right: none; }
+    .stat .val { font-size: clamp(22px, 4vw, 36px); font-weight: bold; line-height: 1; margin-bottom: 4px; }
+    .stat .val.fall-color { color: var(--accent-light); }
+    .stat .val.spring-color { color: var(--spring-light); }
+    .stat .lbl { font-family: 'Helvetica Neue', sans-serif; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.6; }
+
+    /* COMPARISON BANNER */
+    .compare-banner {
+      background: linear-gradient(90deg, #2d1a00, #1a0d2e);
+      color: white;
+      padding: 20px 24px;
       display: flex;
+      align-items: center;
       justify-content: center;
       gap: 40px;
       flex-wrap: wrap;
-    }
-    .hero-stat { text-align: center; }
-    .hero-stat .num {
-      font-size: 36px;
-      font-weight: bold;
-      color: var(--accent-light);
-      display: block;
-    }
-    .hero-stat .label {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 12px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      opacity: 0.7;
-    }
-
-    /* ROUTE BAR */
-    .route-bar {
-      background: var(--dark);
-      color: white;
-      padding: 20px 24px;
       text-align: center;
+    }
+    .compare-col { flex: 1; min-width: 180px; }
+    .compare-col .label { font-family: 'Helvetica Neue', sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.5; margin-bottom: 6px; }
+    .compare-col .value { font-size: 22px; font-weight: bold; }
+    .compare-col.fall .value { color: var(--accent-light); }
+    .compare-col.spring .value { color: var(--spring-light); }
+    .compare-col.diff .value { color: #ffd166; }
+    .compare-divider { width: 1px; height: 48px; background: rgba(255,255,255,0.15); }
+
+    /* SECTIONS */
+    section { padding: 56px 24px; max-width: 900px; margin: 0 auto; }
+    .section-title {
       font-family: 'Helvetica Neue', sans-serif;
-      font-size: 14px;
-      overflow-x: auto;
-      white-space: nowrap;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--light); margin-bottom: 8px;
     }
-    .route-bar .stop {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 20px;
-      background: rgba(255,255,255,0.1);
-      margin: 4px;
-      font-weight: 600;
-    }
-    .route-bar .stop.home { background: var(--accent); }
-    .route-bar .arrow {
-      display: inline-block;
-      margin: 0 2px;
-      opacity: 0.5;
-    }
+    h2 { font-size: clamp(22px, 3vw, 32px); font-weight: normal; margin-bottom: 24px; color: var(--dark); }
 
-    /* LAYOUT */
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    section {
-      padding: 60px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-label {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      font-size: clamp(24px, 4vw, 36px);
-      font-weight: normal;
-      color: var(--dark);
-      margin-bottom: 24px;
-      line-height: 1.3;
-    }
-
-    h3 {
-      font-size: 18px;
-      font-weight: bold;
-      color: var(--mid);
-      margin-bottom: 12px;
-      font-family: 'Helvetica Neue', sans-serif;
-    }
-
-    p { margin-bottom: 16px; color: var(--mid); }
-
-    /* TIMING TABLE */
-    .timing-grid {
+    /* SCENARIO CARDS SIDE BY SIDE */
+    .scenario-compare {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: 1fr 1fr;
       gap: 16px;
-      margin-top: 24px;
+      margin-bottom: 24px;
     }
-    .timing-card {
-      background: white;
+    @media(max-width: 600px) { .scenario-compare { grid-template-columns: 1fr; } }
+    .scenario-card {
       border-radius: 12px;
       padding: 20px;
-      border-left: 4px solid var(--accent);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 2px solid transparent;
     }
-    .timing-card .country {
+    .scenario-card.fall { background: var(--warm); border-color: var(--accent-light); }
+    .scenario-card.spring { background: var(--spring-bg); border-color: var(--spring-light); }
+    .scenario-card .sc-label {
       font-family: 'Helvetica Neue', sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--dark);
-      margin-bottom: 6px;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 8px;
     }
-    .timing-card p {
-      font-size: 14px;
-      margin: 0;
-      color: var(--light);
-    }
+    .scenario-card.fall .sc-label { color: var(--accent); }
+    .scenario-card.spring .sc-label { color: var(--spring); }
+    .scenario-card h3 { font-size: 18px; font-weight: normal; margin-bottom: 4px; }
+    .scenario-card .sc-sub { font-family: 'Helvetica Neue', sans-serif; font-size: 13px; color: var(--light); margin-bottom: 12px; }
+    .scenario-card ul { list-style: none; }
+    .scenario-card ul li { font-family: 'Helvetica Neue', sans-serif; font-size: 13px; padding: 5px 0; border-bottom: 1px solid var(--border); display: flex; gap: 8px; align-items: flex-start; }
+    .scenario-card ul li:last-child { border-bottom: none; }
+    .sc-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
 
-    .avoid-box {
-      background: #fff8f0;
-      border: 1px solid #f0c8a0;
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin-top: 20px;
-      font-size: 14px;
-      color: var(--mid);
-    }
-    .avoid-box strong { color: var(--accent); }
-
-    /* ITINERARY */
-    .destination-card {
+    /* DESTINATION CARDS */
+    .dest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .dest-card {
       background: white;
-      border-radius: 16px;
-      margin-bottom: 32px;
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
     .dest-header {
-      padding: 24px 28px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
+      padding: 18px 18px 12px;
       border-bottom: 1px solid var(--border);
     }
-    .dest-flag {
-      font-size: 40px;
-      line-height: 1;
-    }
-    .dest-meta { flex: 1; }
-    .dest-meta h3 {
-      font-size: 22px;
-      color: var(--dark);
-      margin-bottom: 4px;
-    }
-    .dest-meta .dates {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 13px;
-      color: var(--light);
-    }
-    .dest-badge {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border-radius: 20px;
-      background: var(--green-bg);
-      color: var(--green);
-    }
-    .dest-badge.bonus { background: var(--blue-bg); color: var(--blue); }
-    .dest-body { padding: 24px 28px; }
-    .dest-body h4 {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--light);
-      margin: 20px 0 10px;
-    }
-    .dest-body h4:first-child { margin-top: 0; }
-    .activity-list {
-      list-style: none;
-      padding: 0;
-    }
-    .activity-list li {
-      padding: 6px 0;
-      padding-left: 20px;
-      position: relative;
-      font-size: 15px;
-      color: var(--mid);
-      border-bottom: 1px solid #f5f0ea;
-    }
-    .activity-list li:last-child { border-bottom: none; }
-    .activity-list li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      color: var(--accent-light);
-      font-size: 13px;
-    }
-    .highlight-pill {
+    .dest-flag { font-size: 28px; margin-bottom: 6px; }
+    .dest-name { font-size: 18px; font-weight: normal; margin-bottom: 2px; }
+    .dest-duration { font-family: 'Helvetica Neue', sans-serif; font-size: 12px; color: var(--light); }
+    .dest-body { padding: 14px 18px; }
+    .dest-row { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px solid #f0e8dc; font-family: 'Helvetica Neue', sans-serif; font-size: 13px; }
+    .dest-row:last-child { border-bottom: none; }
+    .dest-row .key { color: var(--light); }
+    .dest-row .val { font-weight: 600; color: var(--dark); }
+    .dest-row .val.spring { color: var(--spring); }
+    .dest-row .val.up { color: #c0392b; }
+    .dest-row .val.down { color: var(--green); }
+    .weather-pill {
       display: inline-block;
-      background: #fff3e8;
-      color: var(--accent);
-      font-size: 12px;
       font-family: 'Helvetica Neue', sans-serif;
-      font-weight: 600;
-      padding: 2px 10px;
-      border-radius: 12px;
-      margin-left: 8px;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 20px; margin-top: 6px;
     }
-    .weeks-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 4px;
-    }
-    .week-block {
-      background: var(--warm);
-      border-radius: 10px;
-      padding: 16px;
-    }
-    .week-block .week-title {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--dark);
-      margin-bottom: 10px;
-    }
+    .weather-pill.great { background: var(--green-bg); color: var(--green); }
+    .weather-pill.good { background: var(--blue-bg); color: var(--blue); }
+    .weather-pill.hot { background: #fff3e0; color: #e65100; }
+    .weather-pill.mixed { background: #fff8e1; color: #f57f17; }
 
-    /* COSTS */
-    .cost-section { background: var(--warm); border-radius: 20px; padding: 40px; margin-top: 16px; }
-    .cost-total-hero {
-      text-align: center;
-      padding: 32px;
-      background: var(--dark);
-      color: white;
-      border-radius: 16px;
-      margin-bottom: 32px;
-    }
-    .cost-total-hero .total-num {
-      font-size: clamp(40px, 8vw, 72px);
-      font-weight: bold;
-      color: var(--accent-light);
-    }
-    .cost-total-hero .total-label {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 13px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      opacity: 0.6;
-      margin-top: 4px;
-    }
-    .cost-total-hero .per-person {
-      margin-top: 12px;
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 15px;
-      opacity: 0.8;
-    }
-    .cost-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 32px; }
-    @media (max-width: 640px) { .cost-grid { grid-template-columns: 1fr; } }
-    .cost-bucket {
-      background: white;
-      border-radius: 12px;
-      padding: 24px;
-    }
-    .cost-bucket .bucket-label {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--light);
-      margin-bottom: 8px;
-    }
-    .cost-bucket .bucket-amount {
-      font-size: 28px;
-      font-weight: bold;
-      color: var(--dark);
-    }
-    .cost-bucket .bucket-sub {
-      font-size: 13px;
-      color: var(--light);
-      margin-top: 4px;
-      font-family: 'Helvetica Neue', sans-serif;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-      margin-bottom: 24px;
-    }
-    th {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--light);
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 2px solid var(--border);
-      background: white;
-    }
-    td {
-      padding: 12px 12px;
-      border-bottom: 1px solid var(--border);
-      color: var(--mid);
-      background: white;
-    }
-    tr:last-child td { border-bottom: none; }
-    tr.total-row td {
-      font-weight: bold;
-      color: var(--dark);
-      background: var(--warm);
-      border-top: 2px solid var(--border);
-    }
-    .table-wrapper { border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 28px; }
+    /* COST TABLE */
+    .cost-table { width: 100%; border-collapse: collapse; font-family: 'Helvetica Neue', sans-serif; font-size: 14px; }
+    .cost-table th { text-align: left; padding: 10px 12px; background: var(--warm); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--light); border-bottom: 2px solid var(--border); }
+    .cost-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .cost-table tr:last-child td { border-bottom: none; }
+    .cost-table .total-row td { font-weight: bold; background: var(--warm); font-size: 15px; }
+    .cost-table .fall-val { color: var(--accent); font-weight: 600; }
+    .cost-table .spring-val { color: var(--spring); font-weight: 600; }
+    .cost-table .diff-up { color: #c0392b; font-size: 12px; }
+    .cost-table .diff-down { color: var(--green); font-size: 12px; }
 
     /* SAVINGS */
-    .savings-visual {
-      background: white;
-      border-radius: 16px;
-      padding: 32px;
-      margin-bottom: 24px;
-    }
-    .milestone-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .milestone-row:last-child { border-bottom: none; }
-    .milestone-date {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--accent);
-      min-width: 80px;
-    }
-    .milestone-bar-wrap { flex: 1; }
-    .milestone-bar {
-      height: 8px;
-      background: var(--warm);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .milestone-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-light));
-      border-radius: 4px;
-    }
-    .milestone-amount {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--dark);
-      min-width: 70px;
-      text-align: right;
-    }
-    .milestone-row.final .milestone-amount { color: var(--green); }
+    .savings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .savings-card { border-radius: 12px; padding: 20px; text-align: center; }
+    .savings-card.fall { background: var(--warm); }
+    .savings-card.spring { background: var(--spring-bg); }
+    .savings-card .sc-label { font-family: 'Helvetica Neue', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+    .savings-card.fall .sc-label { color: var(--accent); }
+    .savings-card.spring .sc-label { color: var(--spring); }
+    .savings-card .big { font-size: 32px; font-weight: bold; line-height: 1; margin-bottom: 4px; }
+    .savings-card.fall .big { color: var(--accent); }
+    .savings-card.spring .big { color: var(--spring); }
+    .savings-card .desc { font-family: 'Helvetica Neue', sans-serif; font-size: 12px; color: var(--light); }
 
-    .options-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
-    @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
-    .option-card {
-      background: white;
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-      border-top: 3px solid var(--border);
+    /* VERDICT */
+    .verdict-box {
+      border-radius: 14px;
+      padding: 28px;
+      margin-top: 24px;
     }
-    .option-card.recommended { border-top-color: var(--accent); }
-    .option-card .monthly {
-      font-size: 28px;
-      font-weight: bold;
-      color: var(--dark);
-    }
-    .option-card .option-label {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 11px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--light);
-      margin-top: 4px;
-    }
-    .option-card .option-note {
-      font-size: 13px;
-      color: var(--light);
-      margin-top: 8px;
-    }
-    .rec-tag {
-      display: inline-block;
-      background: var(--accent);
-      color: white;
-      font-size: 10px;
-      font-family: 'Helvetica Neue', sans-serif;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: 12px;
-      margin-top: 8px;
-    }
+    .verdict-box.fall { background: var(--warm); border-left: 4px solid var(--accent); }
+    .verdict-box.spring { background: var(--spring-bg); border-left: 4px solid var(--spring); }
+    .verdict-box h3 { font-size: 18px; font-weight: normal; margin-bottom: 10px; }
+    .verdict-box p { font-family: 'Helvetica Neue', sans-serif; font-size: 14px; color: var(--mid); line-height: 1.6; margin-bottom: 8px; }
+    .verdict-box ul { list-style: none; margin-top: 8px; }
+    .verdict-box ul li { font-family: 'Helvetica Neue', sans-serif; font-size: 13px; color: var(--mid); padding: 4px 0; display: flex; gap: 8px; }
 
-    /* POINTS */
-    .points-box {
-      background: linear-gradient(135deg, #1a3a5c, #1a5f8c);
-      color: white;
-      border-radius: 16px;
-      padding: 32px;
-      margin-bottom: 24px;
-    }
-    .points-box h3 { color: #a0d4f5; margin-bottom: 16px; font-family: 'Helvetica Neue', sans-serif; }
-    .points-box p { color: rgba(255,255,255,0.8); font-size: 15px; }
-    .points-box .savings-highlight {
-      font-size: 22px;
-      font-weight: bold;
-      color: #a0d4f5;
-      margin-top: 12px;
-    }
-
-    /* LEVERS */
-    .levers-list { list-style: none; padding: 0; }
-    .levers-list li {
-      background: white;
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-    }
-    .levers-list .lever-num {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 20px;
-      font-weight: bold;
-      color: var(--accent-light);
-      min-width: 32px;
-    }
-    .levers-list .lever-text { font-size: 15px; color: var(--mid); }
-    .levers-list .lever-save {
-      margin-left: auto;
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--green);
-      white-space: nowrap;
-    }
-
-    /* MISC SECTIONS */
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-    .info-card {
-      background: white;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-    .info-card h4 {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--dark);
-      margin-bottom: 8px;
-    }
-    .info-card p { font-size: 14px; margin: 0; color: var(--light); }
-    .visa-status {
-      display: inline-block;
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 12px;
-      margin-bottom: 6px;
-    }
-    .visa-free { background: var(--green-bg); color: var(--green); }
-    .visa-needed { background: #fff3e0; color: #e65c00; }
-
-    /* SCHOOL + PACKING */
-    .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    @media (max-width: 600px) { .tips-grid { grid-template-columns: 1fr; } }
-    .tip-block {
-      background: white;
-      border-radius: 12px;
-      padding: 24px;
-    }
-    .tip-block h4 {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-    .tip-list { list-style: none; padding: 0; }
-    .tip-list li {
-      font-size: 14px;
-      color: var(--mid);
-      padding: 7px 0;
-      border-bottom: 1px solid var(--border);
-      padding-left: 16px;
-      position: relative;
-    }
-    .tip-list li:last-child { border-bottom: none; }
-    .tip-list li::before { content: '•'; position: absolute; left: 0; color: var(--accent-light); }
-
-    /* FOOTER */
-    footer {
+    /* ROUTE */
+    .route-bar {
       background: var(--dark);
-      color: rgba(255,255,255,0.5);
+      padding: 20px 24px;
+      overflow-x: auto;
+      white-space: nowrap;
       text-align: center;
-      padding: 40px 24px;
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 13px;
     }
-    footer strong { color: rgba(255,255,255,0.8); }
+    .route-item {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Helvetica Neue', sans-serif; font-size: 13px; color: white;
+    }
+    .route-item .flag { font-size: 20px; }
+    .route-item .name { opacity: 0.9; }
+    .route-item .dur { font-size: 10px; opacity: 0.4; display: block; margin-top: 1px; }
+    .route-arrow { color: var(--accent-light); margin: 0 4px; font-size: 16px; }
 
-    /* RESPONSIVE */
-    @media (max-width: 700px) {
-      .dest-header { flex-wrap: wrap; }
-      .cost-section { padding: 24px 16px; }
-      .savings-visual { padding: 20px; }
-      .points-box { padding: 20px; }
+    /* TABS (show/hide sections) */
+    .tab-bar { display: flex; gap: 4px; margin-bottom: 32px; flex-wrap: wrap; }
+    .tab-btn {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 8px 16px; border-radius: 6px; border: none;
+      cursor: pointer; background: var(--warm); color: var(--light);
+      transition: all 0.15s;
+    }
+    .tab-btn.active { background: var(--accent); color: white; }
+
+    /* MISC */
+    .pill {
+      display: inline-block;
+      font-family: 'Helvetica Neue', sans-serif; font-size: 10px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 20px; margin: 2px 2px 0 0;
+    }
+    .pill.orange { background: #fff3e0; color: var(--accent); }
+    .pill.green { background: var(--green-bg); color: var(--green); }
+    .pill.purple { background: var(--spring-bg); color: var(--spring); }
+    .pill.blue { background: var(--blue-bg); color: var(--blue); }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+    footer { text-align: center; padding: 32px; font-family: 'Helvetica Neue', sans-serif; font-size: 12px; color: var(--light); }
+
+    /* SHOW/HIDE by scenario */
+    body.scenario-fall .spring-only { display: none !important; }
+    body.scenario-fall .both-only { display: none !important; }
+    body.scenario-spring .fall-only { display: none !important; }
+    body.scenario-spring .both-only { display: none !important; }
+    body.scenario-both .fall-only { display: none !important; }
+    body.scenario-both .spring-only { display: none !important; }
+
+    @media(max-width: 600px) {
+      section { padding: 36px 16px; }
+      .compare-banner { gap: 16px; }
+      .compare-divider { display: none; }
     }
   </style>
 </head>
-<body>
+<body class="scenario-both">
+
+<!-- STICKY SCENARIO BAR -->
+<div class="scenario-bar">
+  <span>Scenario:</span>
+  <button class="scenario-btn fall" onclick="setScenario('fall')">Fall 2027 (Sep-Dec)</button>
+  <button class="scenario-btn spring" onclick="setScenario('spring')">Spring 2028 (Mar-Apr)</button>
+  <button class="scenario-btn both active" onclick="setScenario('both')">Compare Both</button>
+</div>
 
 <!-- HERO -->
-<div class="hero">
-  <div class="eyebrow">The Luu Family</div>
-  <h1>Sabbatical 2027<br><span>Asia Adventure</span></h1>
-  <p class="subtitle">2 Adults + 2 Kids &nbsp;·&nbsp; 3 months &nbsp;·&nbsp; 7 countries &nbsp;·&nbsp; Mid-range style</p>
-  <div class="hero-stats">
-    <div class="hero-stat"><span class="num">90</span><span class="label">Days</span></div>
-    <div class="hero-stat"><span class="num">7</span><span class="label">Countries</span></div>
-    <div class="hero-stat"><span class="num">$56K</span><span class="label">CAD Est.</span></div>
-    <div class="hero-stat"><span class="num">Sep '27</span><span class="label">Departure</span></div>
+<div class="hero both-theme" id="hero">
+  <div class="eyebrow">Luu Family Sabbatical</div>
+  <h1>Asia <span class="fall-color">2027</span> vs <span class="spring-color">2028</span></h1>
+  <p class="subtitle">90 days &bull; 7 countries &bull; 4 people &bull; Two departure windows compared</p>
+  <div class="stats">
+    <div class="stat">
+      <div class="val fall-color" id="hero-total">$56K</div>
+      <div class="lbl">Est. CAD</div>
+    </div>
+    <div class="stat">
+      <div class="val" style="color:rgba(255,255,255,0.9)">90</div>
+      <div class="lbl">Days</div>
+    </div>
+    <div class="stat">
+      <div class="val" style="color:rgba(255,255,255,0.9)">7</div>
+      <div class="lbl">Countries</div>
+    </div>
+    <div class="stat">
+      <div class="val" id="hero-monthly">$3,130</div>
+      <div class="lbl">/ month to save</div>
+    </div>
   </div>
 </div>
 
-<!-- ROUTE BAR -->
+<!-- ROUTE -->
 <div class="route-bar">
-  <span class="stop home">Canada</span>
-  <span class="arrow">✈</span>
-  <span class="stop">Seoul 🇰🇷</span>
-  <span class="arrow">→</span>
-  <span class="stop">Tokyo / Kyoto 🇯🇵</span>
-  <span class="arrow">→</span>
-  <span class="stop">Hong Kong 🇭🇰</span>
-  <span class="arrow">→</span>
-  <span class="stop">Vietnam 🇻🇳</span>
-  <span class="arrow">→</span>
-  <span class="stop">Cambodia 🇰🇭</span>
-  <span class="arrow">→</span>
-  <span class="stop">Thailand 🇹🇭</span>
-  <span class="arrow">→</span>
-  <span class="stop">Sydney 🇦🇺</span>
-  <span class="arrow">✈</span>
-  <span class="stop home">Canada</span>
+  <div class="route-item"><span class="flag">🍁</span><span>Toronto<span class="dur">Home</span></span></div>
+  <span class="route-arrow">&#8594;</span>
+  <div class="route-item"><span class="flag">🇰🇷</span><span>Seoul<span class="dur">3 wks</span></span></div>
+  <span class="route-arrow">&#8594;</span>
+  <div class="route-item"><span class="flag">🇯🇵</span><span>Japan<span class="dur">1 wk</span></span></div>
+  <span class="route-arrow">&#8594;</span>
+  <div class="route-item"><span class="flag">🇭🇰</span><span>Hong Kong<span class="dur">4 days</span></span></div>
+  <span class="route-arrow">&#8594;</span>
+  <div class="route-item"><span class="flag">🇻🇳</span><span>Vietnam<span class="dur">10 days</span></span></div>
+  <span class="route-arrow">&#8594;</span>
+  <div class="route-item"><span class="flag">🇰🇭</span><span>Cambodia<span class="dur">5 days</span></span></div>
+  <span class="route-arrow">&#8594;</span>
+  <div class="route-item"><span class="flag">🇹🇭</span><span>Thailand<span class="dur">1 wk</span></span></div>
+  <span class="route-arrow">&#8594;</span>
+  <div class="route-item"><span class="flag">🇦🇺</span><span>Sydney<span class="dur">1 wk</span></span></div>
+  <span class="route-arrow">&#8594;</span>
+  <div class="route-item"><span class="flag">🍁</span><span>Toronto<span class="dur">Home</span></span></div>
 </div>
 
-<!-- TIMING -->
+<!-- COMPARE BANNER (both mode) -->
+<div class="compare-banner" id="compare-banner">
+  <div class="compare-col fall">
+    <div class="label">Fall 2027 Total</div>
+    <div class="value">~$56,330 CAD</div>
+  </div>
+  <div class="compare-divider"></div>
+  <div class="compare-col spring">
+    <div class="label">Spring 2028 Total</div>
+    <div class="value">~$64,200 CAD</div>
+  </div>
+  <div class="compare-divider"></div>
+  <div class="compare-col diff">
+    <div class="label">Spring Premium</div>
+    <div class="value">+$7,870 CAD</div>
+  </div>
+</div>
+
+<!-- SECTION: OVERVIEW COMPARISON -->
 <section>
-  <div class="container">
-    <div class="section-label">When to Go</div>
-    <h2>Best Window: Late September — December 2027</h2>
-    <p>This timing threads the needle across all destinations simultaneously — fall foliage in Korea and Japan, post-typhoon perfect weather in Hong Kong, Vietnam's dry window opening, and peak dry season starting for Cambodia and Thailand.</p>
+  <div class="section-title">At a Glance</div>
+  <h2 id="overview-title">Scenario Comparison</h2>
 
-    <div class="timing-grid">
-      <div class="timing-card">
-        <div class="country">🇰🇷 South Korea</div>
-        <p>Oct–Nov = peak fall foliage, crisp temps 10–20°C, perfect for kids exploring outdoors</p>
-      </div>
-      <div class="timing-card">
-        <div class="country">🇯🇵 Japan</div>
-        <p>Oct–Nov = best season of the year — fall colors, cool weather, no summer heat or crowds</p>
-      </div>
-      <div class="timing-card">
-        <div class="country">🇭🇰 Hong Kong</div>
-        <p>Oct–Dec = perfect weather, post-typhoon season, low humidity, blue skies</p>
-      </div>
-      <div class="timing-card">
-        <div class="country">🇻🇳 Vietnam</div>
-        <p>Oct–Nov = transitional dry season in north; Dec = dry and warm in center and south</p>
-      </div>
-      <div class="timing-card">
-        <div class="country">🇰🇭🇹🇭 Cambodia + Thailand</div>
-        <p>Nov–Feb = peak dry season — perfect beach and temple weather, ideal for families</p>
-      </div>
-      <div class="timing-card">
-        <div class="country">🇦🇺 Australia</div>
-        <p>Sep–Nov = spring, mild temperatures, shoulder season prices before Christmas rush</p>
-      </div>
+  <div class="scenario-compare">
+    <div class="scenario-card fall">
+      <div class="sc-label">Option A — Fall 2027</div>
+      <h3>Sep 27 &mdash; Dec 27, 2027</h3>
+      <div class="sc-sub">90 days &bull; Departure: late September</div>
+      <ul>
+        <li><span class="sc-icon">🍂</span> Peak fall foliage in Korea &amp; Japan</li>
+        <li><span class="sc-icon">✅</span> Lowest flight prices of the year</li>
+        <li><span class="sc-icon">🌤</span> Perfect weather everywhere</li>
+        <li><span class="sc-icon">🏫</span> Pull kids from school Oct&ndash;Dec</li>
+        <li><span class="sc-icon">💰</span> <strong>~$56,330 CAD total</strong></li>
+        <li><span class="sc-icon">📅</span> 18 months to save (starts Mar 2026)</li>
+      </ul>
     </div>
-
-    <div class="avoid-box">
-      <strong>Avoid:</strong> Jul–Aug (Japan/Korea summer heat + Korean monsoon) &nbsp;·&nbsp; Jun–Sep (Hong Kong typhoon risk) &nbsp;·&nbsp; May–Aug (Vietnam north hot and wet)
+    <div class="scenario-card spring">
+      <div class="sc-label">Option B — Spring 2028</div>
+      <h3>Mar 15 &mdash; Jun 10, 2028</h3>
+      <div class="sc-sub">90 days &bull; Departure: mid-March</div>
+      <ul>
+        <li><span class="sc-icon">🌸</span> Cherry blossom season in Japan &amp; Korea</li>
+        <li><span class="sc-icon">⚠️</span> Flights 20&ndash;30% more expensive</li>
+        <li><span class="sc-icon">🌡</span> Hot &amp; dry SEA (April = extreme heat)</li>
+        <li><span class="sc-icon">🏫</span> Pull kids from school Mar&ndash;Jun</li>
+        <li><span class="sc-icon">💰</span> <strong>~$64,200 CAD total</strong></li>
+        <li><span class="sc-icon">📅</span> 24 months to save (starts Mar 2026)</li>
+      </ul>
     </div>
   </div>
-</section>
 
-<!-- ITINERARY -->
-<section>
-  <div class="container">
-    <div class="section-label">The Itinerary</div>
-    <h2>90 Days, Week by Week</h2>
-    <p>We fly into Seoul (cheapest Canada entry point), loop through Asia geographically, then end in Australia and fly home from Sydney.</p>
-
-    <!-- South Korea -->
-    <div class="destination-card">
-      <div class="dest-header">
-        <div class="dest-flag">🇰🇷</div>
-        <div class="dest-meta">
-          <h3>South Korea</h3>
-          <div class="dates">Days 1–21 &nbsp;·&nbsp; 3 Weeks &nbsp;·&nbsp; Late Sep – Mid Oct</div>
-        </div>
-        <div class="dest-badge">Core Destination</div>
-      </div>
-      <div class="dest-body">
-        <div class="weeks-grid">
-          <div class="week-block">
-            <div class="week-title">Week 1 — Seoul</div>
-            <ul class="activity-list">
-              <li>Gyeongbokgung Palace + Hanbok rental</li>
-              <li>Bukchon Hanok Village</li>
-              <li>Lotte World or Everland<span class="highlight-pill">Kids fave</span></li>
-              <li>Myeongdong street food tour</li>
-              <li>N Seoul Tower</li>
-            </ul>
-          </div>
-          <div class="week-block">
-            <div class="week-title">Week 2 — Day Trips</div>
-            <ul class="activity-list">
-              <li>DMZ tour<span class="highlight-pill">Educational</span></li>
-              <li>Nami Island fall foliage + ferry</li>
-              <li>Suwon Hwaseong Fortress</li>
-              <li>Korean cooking class for the family</li>
-            </ul>
-          </div>
-          <div class="week-block">
-            <div class="week-title">Week 3 — Gyeongju + Busan</div>
-            <ul class="activity-list">
-              <li>Gyeongju ancient temples + tumuli parks</li>
-              <li>Gamcheon Culture Village</li>
-              <li>Haeundae Beach</li>
-              <li>Jagalchi Fish Market</li>
-              <li>KTX bullet train between cities<span class="highlight-pill">Kids fave</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Japan -->
-    <div class="destination-card">
-      <div class="dest-header">
-        <div class="dest-flag">🇯🇵</div>
-        <div class="dest-meta">
-          <h3>Japan</h3>
-          <div class="dates">Days 22–28 &nbsp;·&nbsp; 7 Days &nbsp;·&nbsp; Mid – Late October</div>
-        </div>
-        <div class="dest-badge">Core Destination</div>
-      </div>
-      <div class="dest-body">
-        <div class="weeks-grid">
-          <div class="week-block">
-            <div class="week-title">Days 1–3 — Tokyo</div>
-            <ul class="activity-list">
-              <li>teamLab Borderless<span class="highlight-pill">Must-do</span></li>
-              <li>Shinjuku / Harajuku exploring</li>
-              <li>Akihabara for the kids</li>
-              <li>Shibuya crossing</li>
-              <li>Ueno Park + Tokyo National Museum</li>
-            </ul>
-          </div>
-          <div class="week-block">
-            <div class="week-title">Days 4–7 — Kyoto / Osaka</div>
-            <ul class="activity-list">
-              <li>Arashiyama Bamboo Grove</li>
-              <li>Fushimi Inari early morning hike<span class="highlight-pill">Magical</span></li>
-              <li>Nishiki Market food walk</li>
-              <li>Osaka day trip: Dotonbori + castle</li>
-              <li>Shinkansen Tokyo ↔ Kyoto<span class="highlight-pill">Kids fave</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Hong Kong -->
-    <div class="destination-card">
-      <div class="dest-header">
-        <div class="dest-flag">🇭🇰</div>
-        <div class="dest-meta">
-          <h3>Hong Kong</h3>
-          <div class="dates">Days 29–32 &nbsp;·&nbsp; 4 Days &nbsp;·&nbsp; Late October – Early November</div>
-        </div>
-        <div class="dest-badge">Core Destination</div>
-      </div>
-      <div class="dest-body">
-        <ul class="activity-list">
-          <li>Victoria Peak tram + panoramic views</li>
-          <li>Star Ferry + Kowloon waterfront</li>
-          <li>Dim sum breakfast at a local cha chaan teng</li>
-          <li>Hong Kong Disneyland — 1 full day<span class="highlight-pill">Kids fave</span></li>
-          <li>Temple Street Night Market</li>
-          <li>Big Buddha + Lantau Island cable car</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Vietnam -->
-    <div class="destination-card">
-      <div class="dest-header">
-        <div class="dest-flag">🇻🇳</div>
-        <div class="dest-meta">
-          <h3>Vietnam</h3>
-          <div class="dates">Days 33–42 &nbsp;·&nbsp; 10 Days &nbsp;·&nbsp; Early – Mid November</div>
-        </div>
-        <div class="dest-badge">Core Destination</div>
-      </div>
-      <div class="dest-body">
-        <div class="weeks-grid">
-          <div class="week-block">
-            <div class="week-title">Days 1–3 — Hanoi</div>
-            <ul class="activity-list">
-              <li>Hoan Kiem Lake + Ngoc Son Temple</li>
-              <li>Old Quarter food walk (pho, banh mi, bun cha)</li>
-              <li>Ho Chi Minh Mausoleum + Temple of Literature</li>
-              <li>Water puppet show<span class="highlight-pill">Kids fave</span></li>
-            </ul>
-          </div>
-          <div class="week-block">
-            <div class="week-title">Days 4–5 — Halong Bay</div>
-            <ul class="activity-list">
-              <li>Overnight cruise on Halong Bay<span class="highlight-pill">Non-negotiable</span></li>
-              <li>Kayaking through limestone karsts</li>
-            </ul>
-          </div>
-          <div class="week-block">
-            <div class="week-title">Days 6–10 — Hoi An</div>
-            <ul class="activity-list">
-              <li>Hoi An Ancient Town lantern-lit evenings</li>
-              <li>An Bang Beach (calm, safe for kids)</li>
-              <li>Cooking class at a local farm</li>
-              <li>My Son Sanctuary day trip</li>
-              <li>Bike ride through rice paddies</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Cambodia -->
-    <div class="destination-card">
-      <div class="dest-header">
-        <div class="dest-flag">🇰🇭</div>
-        <div class="dest-meta">
-          <h3>Cambodia</h3>
-          <div class="dates">Days 43–47 &nbsp;·&nbsp; 5 Days &nbsp;·&nbsp; Mid – Late November</div>
-        </div>
-        <div class="dest-badge bonus">Bonus Destination</div>
-      </div>
-      <div class="dest-body">
-        <p style="font-size:14px; color:var(--light); margin-bottom:16px;">Incredible value, deeply memorable — the stealth highlight of the entire trip.</p>
-        <ul class="activity-list">
-          <li>Angkor Wat sunrise<span class="highlight-pill">Bucket list</span></li>
-          <li>Angkor Thom + Bayon temple (kids love the giant faces)</li>
-          <li>Ta Prohm "Tomb Raider temple" — trees growing through ruins<span class="highlight-pill">Kids go wild</span></li>
-          <li>Floating village on Tonle Sap Lake</li>
-          <li>Pub Street night market for street food</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Thailand -->
-    <div class="destination-card">
-      <div class="dest-header">
-        <div class="dest-flag">🇹🇭</div>
-        <div class="dest-meta">
-          <h3>Thailand</h3>
-          <div class="dates">Days 48–54 &nbsp;·&nbsp; 7 Days &nbsp;·&nbsp; Late November – Early December</div>
-        </div>
-        <div class="dest-badge bonus">Bonus Destination</div>
-      </div>
-      <div class="dest-body">
-        <div class="weeks-grid">
-          <div class="week-block">
-            <div class="week-title">Days 1–3 — Bangkok</div>
-            <ul class="activity-list">
-              <li>Wat Pho + Grand Palace</li>
-              <li>Chao Phraya river boat tour</li>
-              <li>Chatuchak Weekend Market</li>
-              <li>Lumphini Park</li>
-            </ul>
-          </div>
-          <div class="week-block">
-            <div class="week-title">Days 4–7 — Koh Samui or Krabi</div>
-            <ul class="activity-list">
-              <li>Beach resort base<span class="highlight-pill">First beach break!</span></li>
-              <li>Snorkeling day trip</li>
-              <li>Ethical elephant sanctuary visit</li>
-              <li>Kids' cooking class</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Australia -->
-    <div class="destination-card">
-      <div class="dest-header">
-        <div class="dest-flag">🇦🇺</div>
-        <div class="dest-meta">
-          <h3>Australia</h3>
-          <div class="dates">Days 55–61 &nbsp;·&nbsp; 7 Days &nbsp;·&nbsp; Early – Mid December &nbsp;·&nbsp; Fly home from Sydney</div>
-        </div>
-        <div class="dest-badge">Core Destination</div>
-      </div>
-      <div class="dest-body">
-        <div class="weeks-grid">
-          <div class="week-block">
-            <div class="week-title">Days 1–3 — Sydney</div>
-            <ul class="activity-list">
-              <li>Sydney Opera House + Harbour Bridge walk</li>
-              <li>Bondi Beach + Bondi to Coogee coastal walk</li>
-              <li>Taronga Zoo (harbour views)<span class="highlight-pill">Kids fave</span></li>
-              <li>Manly Ferry day trip</li>
-            </ul>
-          </div>
-          <div class="week-block">
-            <div class="week-title">Days 4–7 — Day Trips</div>
-            <ul class="activity-list">
-              <li>Blue Mountains + Three Sisters + scenic gondola</li>
-              <li>Or: fly to Melbourne for Great Ocean Road road trip</li>
-              <li>Sydney Wildlife World</li>
-              <li>Fly home mid-December from Sydney ✈</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
+  <!-- VERDICT -->
+  <div class="verdict-box fall" id="verdict-fall">
+    <h3>Why Fall 2027 Wins on Paper</h3>
+    <p>Fall is objectively the optimal season for this itinerary &mdash; every destination hits its peak simultaneously, flights are at annual lows, and you save roughly $8K vs spring. Korea and Japan in October are among the most beautiful experiences on earth.</p>
+    <ul>
+      <li>✅ Best weather across all 7 countries simultaneously</li>
+      <li>✅ Cheapest flight window of the year from Canada to Asia</li>
+      <li>✅ 6 more months of saving before departure</li>
+      <li>✅ Australia in spring (wildflowers, warm weather)</li>
+    </ul>
   </div>
-</section>
 
-<!-- COSTS -->
-<section>
-  <div class="container">
-    <div class="section-label">Budget</div>
-    <h2>Full Cost Breakdown</h2>
-
-    <div class="cost-section">
-      <div class="cost-total-hero">
-        <div class="total-label">Estimated Total</div>
-        <div class="total-num">$56,330 CAD</div>
-        <div class="per-person">~$14,083 per person &nbsp;·&nbsp; ~$924 CAD per day all-in</div>
-      </div>
-
-      <div class="cost-grid">
-        <div class="cost-bucket">
-          <div class="bucket-label">In-Country</div>
-          <div class="bucket-amount">$24,930</div>
-          <div class="bucket-sub">61 travel days</div>
-        </div>
-        <div class="cost-bucket">
-          <div class="bucket-label">Flights</div>
-          <div class="bucket-amount">$20,800</div>
-          <div class="bucket-sub">8 flight legs</div>
-        </div>
-        <div class="cost-bucket">
-          <div class="bucket-label">Extras</div>
-          <div class="bucket-amount">$10,600</div>
-          <div class="bucket-sub">Insurance, visas, gear, buffer</div>
-        </div>
-      </div>
-
-      <h3>Per-Destination Daily Costs (Family of 4)</h3>
-      <p style="font-size:13px; color:var(--light); margin-bottom:16px;">Includes accommodation, food, local transport, and activities. CAD/USD ~1.35.</p>
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr><th>Destination</th><th>Days</th><th>Daily (CAD)</th><th>Total (CAD)</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>🇰🇷 South Korea</td><td>21</td><td>$360</td><td>$7,560</td></tr>
-            <tr><td>🇯🇵 Japan</td><td>7</td><td>$490</td><td>$3,430</td></tr>
-            <tr><td>🇭🇰 Hong Kong</td><td>4</td><td>$280</td><td>$1,120</td></tr>
-            <tr><td>🇻🇳 Vietnam</td><td>10</td><td>$270</td><td>$2,700</td></tr>
-            <tr><td>🇰🇭 Cambodia</td><td>5</td><td>$190</td><td>$950</td></tr>
-            <tr><td>🇹🇭 Thailand</td><td>7</td><td>$230</td><td>$1,610</td></tr>
-            <tr><td>🇦🇺 Australia</td><td>7</td><td>$1,080</td><td>$7,560</td></tr>
-            <tr class="total-row"><td>Total In-Country</td><td>61</td><td>—</td><td>$24,930</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>Flights</h3>
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr><th>Flight Leg</th><th>Est. Cost (Family of 4)</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Canada → Seoul (economy)</td><td>$6,000</td></tr>
-            <tr><td>Seoul → Tokyo (intra-Asia)</td><td>$1,200</td></tr>
-            <tr><td>Tokyo → Hong Kong</td><td>$1,000</td></tr>
-            <tr><td>Hong Kong → Hanoi</td><td>$800</td></tr>
-            <tr><td>Hanoi → Siem Reap</td><td>$700</td></tr>
-            <tr><td>Siem Reap → Bangkok</td><td>$500</td></tr>
-            <tr><td>Bangkok → Sydney</td><td>$2,400</td></tr>
-            <tr><td>Sydney → Canada</td><td>$8,200</td></tr>
-            <tr class="total-row"><td>Flights Total</td><td>$20,800</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>Additional Costs</h3>
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr><th>Item</th><th>Estimated Cost</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Travel Insurance (3 months, family of 4)</td><td>$2,000</td></tr>
-            <tr><td>Japan Rail Pass (2 adults + 2 kids, 7-day)</td><td>$1,800</td></tr>
-            <tr><td>Visas (Cambodia e-visa x4, Australia ETA)</td><td>$400</td></tr>
-            <tr><td>Vaccinations / medical prep</td><td>$600</td></tr>
-            <tr><td>Gear and luggage (packing cubes, adapters etc.)</td><td>$800</td></tr>
-            <tr><td>Emergency buffer (10%)</td><td>$5,000</td></tr>
-            <tr class="total-row"><td>Additional Total</td><td>$10,600</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SAVINGS -->
-<section>
-  <div class="container">
-    <div class="section-label">The Plan</div>
-    <h2>Savings Plan — 18 Months to Departure</h2>
-    <p>Starting March 2026, you have 18 months to reach $56,330 CAD before departing September 2027.</p>
-
-    <div class="options-grid">
-      <div class="option-card">
-        <div class="monthly">$3,130<span style="font-size:16px">/mo</span></div>
-        <div class="option-label">No points strategy</div>
-        <div class="option-note">Straight-line to full amount. Simplest approach.</div>
-      </div>
-      <div class="option-card recommended">
-        <div class="monthly">$2,500<span style="font-size:16px">/mo</span></div>
-        <div class="option-label">With head start</div>
-        <div class="option-note">If you already have $11K saved and put it toward the trip.</div>
-        <div class="rec-tag">Realistic Target</div>
-      </div>
-      <div class="option-card">
-        <div class="monthly">$2,000<span style="font-size:16px">/mo</span></div>
-        <div class="option-label">With Aeroplan points</div>
-        <div class="option-note">Use points for 1–2 long-haul flights. Saves $8–12K.</div>
-      </div>
-    </div>
-
-    <div class="savings-visual">
-      <h3 style="margin-bottom:20px; font-family:'Helvetica Neue',sans-serif;">Milestones at $3,130/month</h3>
-      <div class="milestone-row">
-        <div class="milestone-date">Jun 2026</div>
-        <div class="milestone-bar-wrap"><div class="milestone-bar"><div class="milestone-bar-fill" style="width:17%"></div></div></div>
-        <div class="milestone-amount">$9,390</div>
-      </div>
-      <div class="milestone-row">
-        <div class="milestone-date">Sep 2026</div>
-        <div class="milestone-bar-wrap"><div class="milestone-bar"><div class="milestone-bar-fill" style="width:33%"></div></div></div>
-        <div class="milestone-amount">$18,780</div>
-      </div>
-      <div class="milestone-row">
-        <div class="milestone-date">Dec 2026</div>
-        <div class="milestone-bar-wrap"><div class="milestone-bar"><div class="milestone-bar-fill" style="width:50%"></div></div></div>
-        <div class="milestone-amount">$28,170</div>
-      </div>
-      <div class="milestone-row">
-        <div class="milestone-date">Mar 2027</div>
-        <div class="milestone-bar-wrap"><div class="milestone-bar"><div class="milestone-bar-fill" style="width:67%"></div></div></div>
-        <div class="milestone-amount">$37,560</div>
-      </div>
-      <div class="milestone-row">
-        <div class="milestone-date">Jun 2027</div>
-        <div class="milestone-bar-wrap"><div class="milestone-bar"><div class="milestone-bar-fill" style="width:83%"></div></div></div>
-        <div class="milestone-amount">$46,950</div>
-      </div>
-      <div class="milestone-row final">
-        <div class="milestone-date">Sep 2027</div>
-        <div class="milestone-bar-wrap"><div class="milestone-bar"><div class="milestone-bar-fill" style="width:100%"></div></div></div>
-        <div class="milestone-amount">$56,340 ✓</div>
-      </div>
-    </div>
-
-    <div class="points-box">
-      <h3>Aeroplan Points Strategy</h3>
-      <p>Canada → Seoul and Sydney → Canada are both bookable with Aeroplan points. Family of 4 round-trips requires roughly 300,000–400,000 points.</p>
-      <p style="margin-top:12px;">TD Aeroplan Visa Infinite + CIBC Aeroplan Visa Infinite + Amex Cobalt can together yield <strong style="color:white;">150,000–200,000 points in year 1</strong> via sign-up bonuses alone.</p>
-      <div class="savings-highlight">Potential savings: $8,000–$12,000 CAD on flights</div>
-    </div>
-
-    <h3 style="margin-bottom:16px;">Cost-Cutting Levers (If Needed)</h3>
-    <ul class="levers-list">
-      <li><div class="lever-num">1</div><div class="lever-text">Skip Thailand — still a great trip without it</div><div class="lever-save">Save ~$3,200</div></li>
-      <li><div class="lever-num">2</div><div class="lever-text">Cut Japan to 5 days instead of 7</div><div class="lever-save">Save ~$1,000</div></li>
-      <li><div class="lever-num">3</div><div class="lever-text">Use Airbnb apartments in Korea and Vietnam</div><div class="lever-save">Save $800–$1,500</div></li>
-      <li><div class="lever-num">4</div><div class="lever-text">Fly into Osaka instead of Tokyo</div><div class="lever-save">Save $300–$500</div></li>
-      <li><div class="lever-num">5</div><div class="lever-text">Book flights 11–12 months out — peak savings window for Asia routes</div><div class="lever-save">Save $1,000–$2,000</div></li>
+  <div class="verdict-box spring" id="verdict-spring" style="margin-top:16px;">
+    <h3>Why Spring 2028 Could Still Win</h3>
+    <p>Cherry blossom season in Japan and Korea is genuinely bucket-list with kids &mdash; and March is actually excellent weather in Southeast Asia (dry season, before the extreme April heat). The $8K premium buys you one of the most photographed natural events in the world.</p>
+    <ul>
+      <li>🌸 Japan cherry blossoms = once-in-a-lifetime family memory</li>
+      <li>🌸 Korea cherry blossom festivals are spectacular for kids</li>
+      <li>✅ Vietnam/Cambodia/Thailand still in dry season (March especially)</li>
+      <li>⚠️ April in Cambodia hits 35&ndash;36°C &mdash; plan indoor time midday</li>
+      <li>⚠️ Extra 6 months of saving required</li>
     </ul>
   </div>
 </section>
 
-<!-- VISAS -->
+<hr class="divider" />
+
+<!-- SECTION: DESTINATION BY DESTINATION -->
 <section>
-  <div class="container">
-    <div class="section-label">Logistics</div>
-    <h2>Visa Requirements for Canadians</h2>
-    <div class="cards-grid">
-      <div class="info-card">
-        <span class="visa-status visa-free">Visa Free</span>
-        <h4>🇰🇷 South Korea</h4>
-        <p>90-day visa-free entry for Canadians</p>
+  <div class="section-title">Destination Breakdown</div>
+  <h2>Weather &amp; Cost by Season</h2>
+
+  <div class="dest-grid">
+
+    <!-- KOREA -->
+    <div class="dest-card">
+      <div class="dest-header">
+        <div class="dest-flag">🇰🇷</div>
+        <div class="dest-name">Seoul, South Korea</div>
+        <div class="dest-duration">3 weeks (21 days)</div>
       </div>
-      <div class="info-card">
-        <span class="visa-status visa-free">Visa Free</span>
-        <h4>🇯🇵 Japan</h4>
-        <p>90-day visa-free entry for Canadians</p>
+      <div class="dest-body">
+        <div class="dest-row"><span class="key">Fall weather</span><span class="val">Perfect 15–22°C</span></div>
+        <div class="dest-row"><span class="key">Spring weather</span><span class="val spring">Mild 10–18°C</span></div>
+        <div class="dest-row"><span class="key">Fall daily cost</span><span class="val">~$290 CAD/day</span></div>
+        <div class="dest-row"><span class="key">Spring daily cost</span><span class="val spring">~$370 CAD/day</span></div>
+        <div class="dest-row"><span class="key">Spring premium</span><span class="val up">+28% (cherry blossom peak)</span></div>
+        <span class="weather-pill great">Fall: Best</span>
+        <span class="weather-pill good">Spring: Cherry Blossoms</span>
       </div>
-      <div class="info-card">
-        <span class="visa-status visa-free">Visa Free</span>
-        <h4>🇭🇰 Hong Kong</h4>
-        <p>90-day visa-free entry for Canadians</p>
+    </div>
+
+    <!-- JAPAN -->
+    <div class="dest-card">
+      <div class="dest-header">
+        <div class="dest-flag">🇯🇵</div>
+        <div class="dest-name">Tokyo + Kyoto, Japan</div>
+        <div class="dest-duration">7 days</div>
       </div>
-      <div class="info-card">
-        <span class="visa-status visa-needed">E-Visa Required</span>
-        <h4>🇻🇳 Vietnam</h4>
-        <p>45-day e-visa — apply online, ~$25 USD per person</p>
+      <div class="dest-body">
+        <div class="dest-row"><span class="key">Fall weather</span><span class="val">Perfect 18–24°C, fall foliage</span></div>
+        <div class="dest-row"><span class="key">Spring weather</span><span class="val spring">Cool 12–20°C, sakura</span></div>
+        <div class="dest-row"><span class="key">Fall daily cost</span><span class="val">~$380 CAD/day</span></div>
+        <div class="dest-row"><span class="key">Spring daily cost</span><span class="val spring">~$520 CAD/day</span></div>
+        <div class="dest-row"><span class="key">Spring premium</span><span class="val up">+37% (peak sakura season)</span></div>
+        <span class="weather-pill great">Fall: Foliage</span>
+        <span class="weather-pill good">Spring: Sakura</span>
       </div>
-      <div class="info-card">
-        <span class="visa-status visa-needed">E-Visa Required</span>
-        <h4>🇰🇭 Cambodia</h4>
-        <p>E-visa — apply online, ~$30 USD per person</p>
+    </div>
+
+    <!-- HONG KONG -->
+    <div class="dest-card">
+      <div class="dest-header">
+        <div class="dest-flag">🇭🇰</div>
+        <div class="dest-name">Hong Kong</div>
+        <div class="dest-duration">4 days</div>
       </div>
-      <div class="info-card">
-        <span class="visa-status visa-free">Visa Exemption</span>
-        <h4>🇹🇭 Thailand</h4>
-        <p>60-day visa exemption for Canadians (extendable)</p>
+      <div class="dest-body">
+        <div class="dest-row"><span class="key">Fall weather</span><span class="val">Ideal 22–27°C, clear skies</span></div>
+        <div class="dest-row"><span class="key">Spring weather</span><span class="val spring">Mild 19–24°C, some haze</span></div>
+        <div class="dest-row"><span class="key">Fall daily cost</span><span class="val">~$360 CAD/day</span></div>
+        <div class="dest-row"><span class="key">Spring daily cost</span><span class="val spring">~$360 CAD/day</span></div>
+        <div class="dest-row"><span class="key">Spring premium</span><span class="val down">No change</span></div>
+        <span class="weather-pill great">Fall: Best</span>
+        <span class="weather-pill good">Spring: Good</span>
       </div>
-      <div class="info-card">
-        <span class="visa-status visa-needed">ETA Required</span>
-        <h4>🇦🇺 Australia</h4>
-        <p>Electronic Travel Authority — apply online, ~$20 AUD per person</p>
+    </div>
+
+    <!-- VIETNAM -->
+    <div class="dest-card">
+      <div class="dest-header">
+        <div class="dest-flag">🇻🇳</div>
+        <div class="dest-name">Vietnam</div>
+        <div class="dest-duration">10 days (Hanoi, Ha Long Bay, Hoi An)</div>
       </div>
+      <div class="dest-body">
+        <div class="dest-row"><span class="key">Fall weather</span><span class="val">Dry, 25–30°C — ideal</span></div>
+        <div class="dest-row"><span class="key">Spring weather</span><span class="val spring">Hot, 28–34°C, still dry</span></div>
+        <div class="dest-row"><span class="key">Fall daily cost</span><span class="val">~$200 CAD/day</span></div>
+        <div class="dest-row"><span class="key">Spring daily cost</span><span class="val spring">~$220 CAD/day</span></div>
+        <div class="dest-row"><span class="key">Spring premium</span><span class="val up">+10% (peak tourism)</span></div>
+        <span class="weather-pill great">Fall: Best</span>
+        <span class="weather-pill good">Spring: Good (March)</span>
+        <span class="weather-pill hot">Spring: Hot (April)</span>
+      </div>
+    </div>
+
+    <!-- CAMBODIA -->
+    <div class="dest-card">
+      <div class="dest-header">
+        <div class="dest-flag">🇰🇭</div>
+        <div class="dest-name">Siem Reap, Cambodia</div>
+        <div class="dest-duration">5 days</div>
+      </div>
+      <div class="dest-body">
+        <div class="dest-row"><span class="key">Fall weather</span><span class="val">Dry, 28–32°C, perfect</span></div>
+        <div class="dest-row"><span class="key">Spring weather</span><span class="val spring">Very hot, 33–36°C</span></div>
+        <div class="dest-row"><span class="key">Fall daily cost</span><span class="val">~$150 CAD/day</span></div>
+        <div class="dest-row"><span class="key">Spring daily cost</span><span class="val spring">~$150 CAD/day</span></div>
+        <div class="dest-row"><span class="key">Spring note</span><span class="val up">Plan midday indoors</span></div>
+        <span class="weather-pill great">Fall: Best</span>
+        <span class="weather-pill hot">Spring: Very Hot</span>
+      </div>
+    </div>
+
+    <!-- THAILAND -->
+    <div class="dest-card">
+      <div class="dest-header">
+        <div class="dest-flag">🇹🇭</div>
+        <div class="dest-name">Bangkok + Beach</div>
+        <div class="dest-duration">7 days</div>
+      </div>
+      <div class="dest-body">
+        <div class="dest-row"><span class="key">Fall weather</span><span class="val">Dry, 30–33°C, ideal</span></div>
+        <div class="dest-row"><span class="key">Spring weather</span><span class="val spring">Hot, 33–36°C, still dry</span></div>
+        <div class="dest-row"><span class="key">Fall daily cost</span><span class="val">~$210 CAD/day</span></div>
+        <div class="dest-row"><span class="key">Spring daily cost</span><span class="val spring">~$250 CAD/day</span></div>
+        <div class="dest-row"><span class="key">Spring premium</span><span class="val up">+19% (Songkran Apr)</span></div>
+        <span class="weather-pill great">Fall: Best</span>
+        <span class="weather-pill hot">Spring: Hot + Songkran</span>
+      </div>
+    </div>
+
+    <!-- AUSTRALIA -->
+    <div class="dest-card">
+      <div class="dest-header">
+        <div class="dest-flag">🇦🇺</div>
+        <div class="dest-name">Sydney, Australia</div>
+        <div class="dest-duration">7 days</div>
+      </div>
+      <div class="dest-body">
+        <div class="dest-row"><span class="key">Fall weather</span><span class="val">Spring! 18–24°C, blooms</span></div>
+        <div class="dest-row"><span class="key">Spring weather</span><span class="val spring">Autumn, 18–23°C, lovely</span></div>
+        <div class="dest-row"><span class="key">Fall daily cost</span><span class="val">~$1,080 CAD/day</span></div>
+        <div class="dest-row"><span class="key">Spring daily cost</span><span class="val spring">~$980 CAD/day</span></div>
+        <div class="dest-row"><span class="key">Spring discount</span><span class="val down">-9% (shoulder season)</span></div>
+        <span class="weather-pill great">Fall: Spring there</span>
+        <span class="weather-pill good">Spring: Autumn there</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SECTION: FULL COST BREAKDOWN -->
+<section>
+  <div class="section-title">Full Cost Breakdown</div>
+  <h2>What Changes Between Scenarios</h2>
+
+  <table class="cost-table">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Fall 2027</th>
+        <th>Spring 2028</th>
+        <th>Difference</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Flights — Transatlantic Legs</strong><br/><span style="font-size:12px;color:var(--light);">YYZ&rarr;ICN, YYZ&rarr;YYZ (return)</span></td>
+        <td class="fall-val">$8,400</td>
+        <td class="spring-val">$10,800</td>
+        <td><span class="diff-up">+$2,400</span></td>
+      </tr>
+      <tr>
+        <td><strong>Flights — Intra-Asia</strong><br/><span style="font-size:12px;color:var(--light);">6 regional legs</span></td>
+        <td class="fall-val">$5,200</td>
+        <td class="spring-val">$6,000</td>
+        <td><span class="diff-up">+$800</span></td>
+      </tr>
+      <tr>
+        <td><strong>South Korea (21 days)</strong></td>
+        <td class="fall-val">$6,090</td>
+        <td class="spring-val">$7,770</td>
+        <td><span class="diff-up">+$1,680</span></td>
+      </tr>
+      <tr>
+        <td><strong>Japan (7 days)</strong></td>
+        <td class="fall-val">$2,660</td>
+        <td class="spring-val">$3,640</td>
+        <td><span class="diff-up">+$980</span></td>
+      </tr>
+      <tr>
+        <td><strong>Hong Kong (4 days)</strong></td>
+        <td class="fall-val">$1,440</td>
+        <td class="spring-val">$1,440</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><strong>Vietnam (10 days)</strong></td>
+        <td class="fall-val">$2,000</td>
+        <td class="spring-val">$2,200</td>
+        <td><span class="diff-up">+$200</span></td>
+      </tr>
+      <tr>
+        <td><strong>Cambodia (5 days)</strong></td>
+        <td class="fall-val">$750</td>
+        <td class="spring-val">$750</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><strong>Thailand (7 days)</strong></td>
+        <td class="fall-val">$1,470</td>
+        <td class="spring-val">$1,750</td>
+        <td><span class="diff-up">+$280</span></td>
+      </tr>
+      <tr>
+        <td><strong>Australia (7 days)</strong></td>
+        <td class="fall-val">$7,560</td>
+        <td class="spring-val">$6,860</td>
+        <td><span class="diff-down">-$700</span></td>
+      </tr>
+      <tr>
+        <td><strong>Insurance, Visas, Rail, Gear</strong></td>
+        <td class="fall-val">$10,600</td>
+        <td class="spring-val">$10,900</td>
+        <td><span class="diff-up">+$300</span></td>
+      </tr>
+      <tr class="total-row">
+        <td><strong>TOTAL ESTIMATE</strong></td>
+        <td class="fall-val">~$56,330 CAD</td>
+        <td class="spring-val">~$64,200 CAD</td>
+        <td><span class="diff-up" style="font-size:15px;">+$7,870</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<hr class="divider" />
+
+<!-- SECTION: SAVINGS PLAN -->
+<section>
+  <div class="section-title">Savings Plan</div>
+  <h2>How Much to Save Each Month</h2>
+
+  <div class="savings-grid">
+    <div class="savings-card fall">
+      <div class="sc-label">Fall 2027 — 18 months</div>
+      <div class="big">$3,130</div>
+      <div class="desc">per month from Mar 2026 to Sep 2027</div>
+    </div>
+    <div class="savings-card spring">
+      <div class="sc-label">Spring 2028 — 24 months</div>
+      <div class="big">$2,675</div>
+      <div class="desc">per month from Mar 2026 to Mar 2028</div>
+    </div>
+    <div class="savings-card" style="background:var(--green-bg);">
+      <div class="sc-label" style="color:var(--green);">With Aeroplan Points</div>
+      <div class="big" style="color:var(--green);">-$10K</div>
+      <div class="desc">Save $8–12K on flights via credit card signup bonuses</div>
+    </div>
+  </div>
+
+  <div class="scenario-card fall" style="margin-bottom:16px;">
+    <div class="sc-label">Fall 2027 Milestones</div>
+    <ul>
+      <li><span class="sc-icon">📍</span> Mar 2026 — Start saving $3,130/mo. Apply for travel credit card for Aeroplan points.</li>
+      <li><span class="sc-icon">📍</span> Sep 2026 — 6 months in: $18,780 saved. Book international flights early.</li>
+      <li><span class="sc-icon">📍</span> Mar 2027 — 12 months in: $37,560 saved. Book all accommodation. Apply Aeroplan.</li>
+      <li><span class="sc-icon">📍</span> Jul 2027 — Book Korea rental apartment (peak demand starts early).</li>
+      <li><span class="sc-icon">📍</span> Sep 2027 — Depart! Full budget: ~$56,330 CAD.</li>
+    </ul>
+  </div>
+
+  <div class="scenario-card spring" style="margin-bottom:16px;">
+    <div class="sc-label">Spring 2028 Milestones</div>
+    <ul>
+      <li><span class="sc-icon">📍</span> Mar 2026 — Start saving $2,675/mo. Apply for travel credit card for Aeroplan points.</li>
+      <li><span class="sc-icon">📍</span> Sep 2026 — 6 months in: $16,050 saved. Begin researching cherry blossom dates.</li>
+      <li><span class="sc-icon">📍</span> Sep 2027 — 18 months in: $48,150 saved. Book international flights — cherry blossom window books up 6 months out!</span></li>
+      <li><span class="sc-icon">📍</span> Nov 2027 — Book ALL Japan/Korea accommodation (sakura season sells out fast).</li>
+      <li><span class="sc-icon">📍</span> Mar 2028 — Depart! Full budget: ~$64,200 CAD.</li>
+    </ul>
+  </div>
+
+  <div style="background:var(--blue-bg);border-radius:12px;padding:20px;margin-top:8px;">
+    <div style="font-family:'Helvetica Neue',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">Aeroplan Strategy (applies to both)</div>
+    <ul style="list-style:none;">
+      <li style="font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--mid);padding:5px 0;border-bottom:1px solid #d0e8f5;">✈️ CIBC Aeroplan Visa Infinite: 50,000 pts signup + 1.5x earn on travel</li>
+      <li style="font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--mid);padding:5px 0;border-bottom:1px solid #d0e8f5;">✈️ TD Aeroplan Visa Infinite: 50,000 pts signup (different household member)</li>
+      <li style="font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--mid);padding:5px 0;border-bottom:1px solid #d0e8f5;">✈️ 100K+ points = ~2 business class seats YYZ&rarr;ICN (value: ~$8–12K CAD)</li>
+      <li style="font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--mid);padding:5px 0;">✅ Apply NOW — 12+ months to hit minimum spend thresholds</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SECTION: SCHOOL -->
+<section>
+  <div class="section-title">Practical Planning</div>
+  <h2>School, Visas &amp; Key Differences</h2>
+
+  <div class="scenario-compare">
+    <div class="scenario-card fall">
+      <div class="sc-label">Fall 2027 — School</div>
+      <ul>
+        <li><span class="sc-icon">🏫</span> Pull kids late Sep — return late Dec</li>
+        <li><span class="sc-icon">📚</span> Miss Oct, Nov, Dec — easier grades to miss</li>
+        <li><span class="sc-icon">📝</span> Teachers assign work packages in advance</li>
+        <li><span class="sc-icon">✅</span> Return before Jan exams</li>
+        <li><span class="sc-icon">✅</span> Miss Halloween (some upside there)</li>
+      </ul>
+    </div>
+    <div class="scenario-card spring">
+      <div class="sc-label">Spring 2028 — School</div>
+      <ul>
+        <li><span class="sc-icon">🏫</span> Pull kids mid-Mar — return mid-Jun</li>
+        <li><span class="sc-icon">📚</span> Miss Apr, May, Jun — end-of-year crunch</li>
+        <li><span class="sc-icon">⚠️</span> May miss year-end tests / report cards</li>
+        <li><span class="sc-icon">📝</span> More coordination needed with school</li>
+        <li><span class="sc-icon">✅</span> Return for summer — easy re-entry</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:18px;font-weight:normal;margin:32px 0 16px;">Visa Requirements</h3>
+  <table class="cost-table">
+    <thead>
+      <tr><th>Country</th><th>Canadian Passport</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>🇰🇷 South Korea</td><td>Visa-free 180 days</td><td>No visa needed</td></tr>
+      <tr><td>🇯🇵 Japan</td><td>Visa-free 90 days</td><td>Departure tax applies</td></tr>
+      <tr><td>🇭🇰 Hong Kong</td><td>Visa-free 90 days</td><td>No visa needed</td></tr>
+      <tr><td>🇻🇳 Vietnam</td><td>E-visa required</td><td>~$25 USD, online</td></tr>
+      <tr><td>🇰🇭 Cambodia</td><td>E-visa required</td><td>~$30 USD, online</td></tr>
+      <tr><td>🇹🇭 Thailand</td><td>Visa-free 60 days</td><td>No visa needed</td></tr>
+      <tr><td>🇦🇺 Australia</td><td>eTA required</td><td>~$20 AUD, instant</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<hr class="divider" />
+
+<!-- BOTTOM VERDICT -->
+<section>
+  <div class="section-title">The Bottom Line</div>
+  <h2>Which Should You Choose?</h2>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" class="scenario-compare">
+    <div style="background:var(--warm);border-radius:14px;padding:24px;border-top:4px solid var(--accent);">
+      <div style="font-family:'Helvetica Neue',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">Choose Fall 2027 If...</div>
+      <ul style="list-style:none;">
+        <li style="font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--mid);padding:5px 0;border-bottom:1px solid var(--border);">You want to maximize value and minimize cost</li>
+        <li style="font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--mid);padding:5px 0;border-bottom:1px solid var(--border);">Perfect weather is the top priority for the kids</li>
+        <li style="font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--mid);padding:5px 0;border-bottom:1px solid var(--border);">You want more monthly savings breathing room</li>
+        <li style="font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--mid);padding:5px 0;">You're fine missing fall semester vs spring</li>
+      </ul>
+    </div>
+    <div style="background:var(--spring-bg);border-radius:14px;padding:24px;border-top:4px solid var(--spring);">
+      <div style="font-family:'Helvetica Neue',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--spring);margin-bottom:8px;">Choose Spring 2028 If...</div>
+      <ul style="list-style:none;">
+        <li style="font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--mid);padding:5px 0;border-bottom:1px solid var(--border);">Cherry blossoms are a dream for your family</li>
+        <li style="font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--mid);padding:5px 0;border-bottom:1px solid var(--border);">You prefer more time to save (lower monthly target)</li>
+        <li style="font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--mid);padding:5px 0;border-bottom:1px solid var(--border);">Pulling kids end-of-year is less of a concern</li>
+        <li style="font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--mid);padding:5px 0;">The $8K premium feels worth it for the experience</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- SCHOOL + PACKING -->
-<section>
-  <div class="container">
-    <div class="section-label">Family Prep</div>
-    <h2>School and Packing</h2>
-
-    <div class="tips-grid">
-      <div class="tip-block">
-        <h4>School Considerations</h4>
-        <ul class="tip-list">
-          <li>Talk to school early about formal leave of absence or homeschool plan</li>
-          <li>Countries visited = real-world geography, history, culture, and food science</li>
-          <li>Journaling + photo projects make excellent re-entry school projects</li>
-          <li>Khan Academy or Beast Academy for math on the road</li>
-          <li>Vietnam, Cambodia, and Korea are especially strong for hands-on history learning</li>
-        </ul>
-      </div>
-      <div class="tip-block">
-        <h4>Packing Essentials (Ages 7-12)</h4>
-        <ul class="tip-list">
-          <li>Lightweight daypack for each kid — they carry their own snacks and tablet</li>
-          <li>1x portable power bank per adult</li>
-          <li>Universal travel adapter (Type A, C, I, G — covers all countries on this trip)</li>
-          <li>Reef-safe sunscreen in bulk (Australia + Thailand require it)</li>
-          <li>Reusable water bottles with filter (LifeStraw) for Vietnam and Cambodia</li>
-          <li>Kids' travel journals and colored pens</li>
-          <li>Portable white noise machine — hotel rooms vary wildly</li>
-          <li>First aid kit: probiotics, rehydration salts, band-aids, antihistamine</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
-  <strong>Luu Family Sabbatical 2027</strong><br>
-  Plan prepared March 2026 &nbsp;·&nbsp; Next review: June 2026 to confirm flight bookings<br><br>
-  <span style="opacity:0.4;">Built with love for the adventure ahead</span>
+  Made with love for the Luu Family &bull; Built March 2026 &bull; All costs in CAD &bull; Estimates based on 4 travellers
 </footer>
 
+<script>
+  function setScenario(s) {
+    document.body.className = 'scenario-' + s;
+
+    // Update buttons
+    document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector('.scenario-btn.' + (s === 'both' ? 'both' : s)).classList.add('active');
+
+    // Update hero theme
+    var hero = document.getElementById('hero');
+    hero.className = 'hero ' + (s === 'both' ? 'both-theme' : s + '-theme');
+
+    // Update compare banner
+    var banner = document.getElementById('compare-banner');
+    banner.style.display = (s === 'both') ? 'flex' : 'none';
+
+    // Update hero stats
+    var totalEl = document.getElementById('hero-total');
+    var monthEl = document.getElementById('hero-monthly');
+    if (s === 'fall') {
+      totalEl.textContent = '$56,330';
+      totalEl.className = 'val fall-color';
+      monthEl.textContent = '$3,130';
+      monthEl.className = 'val fall-color';
+    } else if (s === 'spring') {
+      totalEl.textContent = '$64,200';
+      totalEl.className = 'val spring-color';
+      monthEl.textContent = '$2,675';
+      monthEl.className = 'val spring-color';
+    } else {
+      totalEl.textContent = '$56K';
+      totalEl.className = 'val fall-color';
+      monthEl.textContent = '$2,675–$3,130';
+      monthEl.className = 'val';
+      monthEl.style.color = 'rgba(255,255,255,0.9)';
+    }
+
+    // Show/hide verdicts
+    document.getElementById('verdict-fall').style.display = (s === 'spring') ? 'none' : 'block';
+    document.getElementById('verdict-spring').style.display = (s === 'fall') ? 'none' : 'block';
+  }
+
+  // Start in compare mode
+  setScenario('both');
+</script>
 </body>
 </html>
